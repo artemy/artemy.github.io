@@ -7,11 +7,11 @@ weight: 10
 
 Hi, my name is Artem.
 
-I write about electronics, programming and other topics that I'm interested in.
+I write about programming, electronics and other topics that I'm interested in.
 
 My socials:
 
-- [twitter](https://twitter.com/artemy_m)
+- [bluesky](https://bsky.app/profile/artemy.nl)
 - [github](https://github.com/artemy)
 - [linkedin](https://linkedin.com/in/artemy)
 

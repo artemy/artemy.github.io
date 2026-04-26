@@ -7,11 +7,11 @@ weight: 10
 
 Привет, я Артем.
 
-Я пишу о радиотехнике, программировании и других интересных мне темах.
+Я пишу о программировании, радиотехнике и других интересных мне темах.
 
 ### Соцсети
 
-- [twitter](https://twitter.com/artemy_m)
+- [bluesky](https://bsky.app/profile/artemy.nl)
 - [github](https://github.com/artemy)
 - [linkedin](https://linkedin.com/in/artemy)
 
