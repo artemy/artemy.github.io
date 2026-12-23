@@ -11,17 +11,17 @@ theme: "artemy"
 languages:
   en:
     disabled: false
-    languageCode: en
-    languageDirection: ltr
-    languageName: English
+    locale: en
+    direction: ltr
+    label: English
     weight: 1
     params:
       flag: 🇬🇧
   ru:
     disabled: false
-    languageCode: ru
-    languageDirection: ltr
-    languageName: Russian
+    locale: ru
+    direction: ltr
+    label: Russian
     weight: 2
     params:
       flag: 🇷🇺
