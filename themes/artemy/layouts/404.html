@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ or site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
+<html lang="{{ site.Language.Locale }}" dir="{{ default "ltr" site.Language.Direction }}">
 <head>
     {{ partial "head.html" . }}
 </head>
@@ -9,7 +9,7 @@
 </header>
 <div class="content four-oh-four">
     <h1 id="title">{{ T "content_not_found" }}</h1>
-    <a href="{{ .Site.BaseURL | relLangURL }}">{{ T "back_to_main" }}</a>
+    <a href="{{ site.Home.RelPermalink }}">{{ T "back_to_main" }}</a>
 </div>
 
 <footer>

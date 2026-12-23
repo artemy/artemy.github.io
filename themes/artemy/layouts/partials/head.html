@@ -1,28 +1,49 @@
 <meta charset="utf-8">
-<title>{{ .Title }}</title>
-<meta name="description" content="{{ .Description }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $title := .Title -}}
+{{- if .IsHome -}}
+    {{- $title = site.Title -}}
+{{- else -}}
+    {{- $title = printf "%s | %s" .Title site.Title -}}
+{{- end -}}
+<title>{{ $title }}</title>
+{{- $description := .Description | default (.Summary | plainify | htmlUnescape | truncate 160) -}}
+<meta name="description" content="{{ $description }}">
+{{- if ne .Kind "404" }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+{{- with site.Params.favicon }}
+<link rel="icon" href="{{ . | relURL }}">
+{{- end }}
+{{- with site.Home.OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+{{- with .AllTranslations }}
+    {{- if gt (len .) 1 }}
+        {{- range . }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+        {{- end }}
+    {{- end }}
+{{- end }}
 <!-- twitter card -->
-{{ if $.Param "image" }}
-    <meta name="image" content="{{ $.Param "image" }}">
-{{ end }}
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="{{ if $.Param "image" }}summary_large_image{{ else }}summary{{ end }}">
 <meta name="twitter:title" content="{{ .Title }}">
-<meta name="twitter:description" content="{{ .Description }}">
-
-{{ if $.Param "image" }}
-    <meta name="twitter:image:src" content="{{ $.Param "image" }}">
-{{ end }}
+<meta name="twitter:description" content="{{ $description }}">
+{{- with $.Param "image" }}
+<meta name="twitter:image" content="{{ . | absURL }}">
+{{- end }}
 <!-- opengraph -->
-<meta property="og:site_name" content="{{ .Site.Title }}"/>
-<meta property="og:title" content="{{ .Title }}"/>
-<meta property="og:type" content="article"/>
-<meta property="og:url" content="{{ .Permalink }}"/>
-<meta property="og:description" content="{{ .Description }}"/>
-{{ if $.Param "image" }}
-    <meta name="og:image" content="{{ .Site.BaseURL }}{{ $.Param "image" }}">
-{{ end }}
-{{ with $.Site.Params.Author.bluesky }}
-<meta name="article:author" content="https://bsky.app/profile/{{ . }}">
-{{ end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:description" content="{{ $description }}">
+{{- with $.Param "image" }}
+<meta property="og:image" content="{{ . | absURL }}">
+{{- end }}
+{{- with site.Params.Author.bluesky }}
+<meta property="article:author" content="https://bsky.app/profile/{{ . }}">
+{{- end }}
 
-<link rel="stylesheet" type="text/css" href="/css/main.css">
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
