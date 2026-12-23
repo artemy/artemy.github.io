@@ -42,5 +42,5 @@ markup:
 enableRobotsTXT: true
 
 pagination:
-  pagerSize: 1
+  pagerSize: 10
   path: page
