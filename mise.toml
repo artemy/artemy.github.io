@@ -1,5 +1,5 @@
 [tools]
-hugo = "latest"
+hugo = "0.172.4"
 
 [tasks.new-post]
 description = "Create a new post"
