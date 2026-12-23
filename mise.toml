@@ -8,3 +8,7 @@ run = "hugo new content/posts/new-post.md"
 [tasks.serve]
 description = "Run the Hugo server"
 run = "hugo server --buildDrafts --disableFastRender"
+
+[tasks.build]
+description = "Build the Hugo site"
+run = "hugo --gc --minify"
