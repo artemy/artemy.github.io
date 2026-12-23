@@ -1,4 +1,4 @@
-baseurl: "https://artemy.github.io/"
+baseURL: "https://artemy.github.io/"
 title: "website name"
 
 defaultContentLanguage: "en"
@@ -29,12 +29,15 @@ languages:
 params:
   favicon: "favicon.ico"
   dateFormat: "January 2, 2006"
-  commit: false
-  rss: true
-  comments: true
   author:
     name: "Artem"
     bluesky: "artemy.nl"
+
+markup:
+  goldmark:
+    parser:
+      attribute:
+        block: true
 
 enableRobotsTXT: true
 
