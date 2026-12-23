@@ -3,12 +3,13 @@ hugo = "0.172.4"
 
 [tasks.new-post]
 description = "Create a new post"
-run = "hugo new content/posts/new-post.md"
+usage = 'arg "<slug>" help="Post filename without extension"'
+run = 'hugo new content -k posts "content/posts/{{ usage.slug }}.md"'
 
 [tasks.serve]
 description = "Run the Hugo server"
-run = "hugo server --buildDrafts --disableFastRender"
+run = "hugo server --buildDrafts --buildFuture --navigateToChanged --disableFastRender --printI18nWarnings"
 
 [tasks.build]
 description = "Build the Hugo site"
-run = "hugo --gc --minify"
+run = "hugo build --gc --minify --cleanDestinationDir --panicOnWarning --printPathWarnings"
