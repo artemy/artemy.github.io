@@ -8,8 +8,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{{ .Title }}">
 <meta name="twitter:description" content="{{ .Description }}">
-<meta name="twitter:site" content="@{{ $.Site.Params.Author.twitter }}">
-<meta name="twitter:creator" content="@{{ $.Site.Params.Author.twitter }}">
+
 {{ if $.Param "image" }}
     <meta name="twitter:image:src" content="{{ $.Param "image" }}">
 {{ end }}
@@ -22,6 +21,8 @@
 {{ if $.Param "image" }}
     <meta name="og:image" content="{{ .Site.BaseURL }}{{ $.Param "image" }}">
 {{ end }}
-<meta name="article:author" content="https://twitter.com/{{ $.Site.Params.Author.twitter }}">
+{{ with $.Site.Params.Author.bluesky }}
+<meta name="article:author" content="https://bsky.app/profile/{{ . }}">
+{{ end }}
 
 <link rel="stylesheet" type="text/css" href="/css/main.css">

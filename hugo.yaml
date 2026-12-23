@@ -34,7 +34,7 @@ params:
   comments: true
   author:
     name: "Artem"
-    twitter: "artemy_m"
+    bluesky: "artemy.nl"
 
 enableRobotsTXT: true
 
